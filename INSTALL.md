@@ -8,14 +8,14 @@ Other systems: see the honest OS matrix below.
 Linux — copy, paste, done:
 
 ```sh
-curl -fsSL https://get.diammany.com/install.sh | sh
+curl -fsSL https://diammany.vercel.app/install.sh | sh
 ```
 
 The installer checks your computer, chooses the best package,
 verifies the download (SHA-256), installs without sudo by default
 (to `~/.local/bin`), and runs `diammany doctor` at the end.
 Uninstall:
-`curl -fsSL https://get.diammany.com/install.sh | sh -s -- --uninstall`
+`curl -fsSL https://diammany.vercel.app/install.sh | sh -s -- --uninstall`
 
 > Status note: the `get.diammany.com` host is being set up. Until it
 > is live, use the manual package below. The website's main button
@@ -25,7 +25,7 @@ Uninstall:
 > Windows 10/11: the port is done and tested under Wine, and CI
 > builds the package, but it is not published until it is tested on
 > a real Windows machine. Then the command will be
-> `irm https://get.diammany.com/install.ps1 | iex`. There is no
+> `irm https://diammany.vercel.app/install.ps1 | iex`. There is no
 > honest Windows download yet.
 
 ## Ubuntu manual download (secondary)
