@@ -1,0 +1,86 @@
+# --- Build outputs (never commit) ---
+/build/
+/build-*/
+build/
+shell/target/
+target/
+cmake-build-*/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CTestTestfile.cmake
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.exe
+*.pdb
+*.ilk
+*.exp
+
+# --- Downloaded models (big; licence-checked separately; never in repo) ---
+models/
+*.gguf
+*.gguf.part
+*.part
+# Exceptions: tiny synthetic demo + test fixture (our own generated files,
+# random weights, ~366 KB each) — kept so the demo and tests work offline.
+!demo.gguf
+!tests/fixtures/tiny.gguf
+
+# --- Release packages (built by CI / scripts, hosted outside git) ---
+dist/
+dist-ci/
+release/
+*.tar.gz
+*.zip
+*.deb
+*.rpm
+*.dmg
+*.msi
+SHA256SUMS
+# makepkg / AppImage outputs (packaging/PKGBUILD, scripts/build-appimage.sh)
+packaging/pkg/
+packaging/src/
+*.pkg.tar.*
+*.AppImage
+*.bad
+
+# --- Secrets and local configuration ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets/
+
+# --- Python internal tools ---
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# --- Editors and IDEs ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.user
+
+# --- Operating system files ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+$RECYCLE.BIN/
+
+# --- Logs and temporary files ---
+*.log
+*.tmp
+tmp/
