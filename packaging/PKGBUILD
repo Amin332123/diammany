@@ -1,0 +1,106 @@
+# Diammany — AI for any computer. Arch Linux package.
+#
+# This is a *binary* PKGBUILD, like the .deb and .rpm: it packages the
+# already-built programs from this repo checkout. Build the binaries
+# first, then package them:
+#
+#     scripts/package.sh          # or: cmake --build build && \
+#                                 #     cargo build --release --manifest-path shell/Cargo.toml
+#     cd packaging && makepkg -f
+#     sudo pacman -U diammany-0.4.0-1-x86_64.pkg.tar.zst
+#
+# For the AUR this would be published as "diammany-bin" (prebuilt), with a
+# separate source-built "diammany" PKGBUILD once a public source tarball
+# exists. There is no public download URL yet, so none is invented here.
+#
+# WHERE engine-core GOES, AND WHY:
+# shell/src/client.rs find_core() looks next to the diammany executable
+# (then ./engine-core, then PATH, or $DIAMMANY_CORE). It does NOT look in
+# /usr/lib/diammany/. So both programs install side by side in /usr/bin,
+# matching the .deb and .rpm. Do not move engine-core until find_core()
+# learns the new path.
+
+pkgname=diammany
+# Version single source: ../VERSION (read at makepkg time so this file
+# cannot drift from the release version). Falls back to 0.4.0 when the
+# PKGBUILD is copied out of the checkout on its own.
+pkgver=$(tr -d ' \t\r\n' < "${startdir:-.}/../VERSION" 2>/dev/null || echo 0.4.0)
+[[ $pkgver =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || pkgver=0.4.0
+pkgrel=1
+pkgdesc="Local AI for old computers - professional terminal tool (Rust shell + C++ core)"
+arch=('x86_64')
+url="https://get.diammany.com"
+# LICENSE in the repo root is proprietary ("all rights reserved"), so
+# 'custom' is the honest Arch licence name; the file itself is installed
+# to /usr/share/licenses/diammany/ in package() below.
+license=('custom')
+# The Rust shell links libgcc_s.so.1 (gcc-libs on Arch), not just glibc.
+depends=('glibc' 'gcc-libs')
+optdepends=(
+  'bash-completion: bash tab-completion for diammany'
+  'zsh: zsh tab-completion for diammany'
+  'fish: fish tab-completion for diammany'
+)
+# Prebuilt binaries from this checkout: nothing to download or extract.
+# LIMITATION: this only works inside a full repo checkout with built
+# binaries (package() reads $startdir/..). It will NOT work in a clean
+# chroot or on the AUR until a public source/binary tarball exists to
+# list in source=() with real checksums.
+source=()
+sha256sums=()
+options=('!debug')
+
+package() {
+  # $startdir is the directory containing this PKGBUILD (packaging/);
+  # the repo root is one level up.
+  local root="$startdir/.."
+  local shell_bin=""
+  if [[ -x "$root/shell/target/release/diammany" ]]; then
+    shell_bin="$root/shell/target/release/diammany"
+  elif [[ -x "$root/build/diammany" ]]; then
+    shell_bin="$root/build/diammany"
+  fi
+  if [[ -z "$shell_bin" ]]; then
+    error "diammany binary not found (looked in shell/target/release/ and build/)."
+    error "Build it first: cargo build --release --manifest-path shell/Cargo.toml"
+    return 1
+  fi
+  if [[ ! -x "$root/build/engine-core" ]]; then
+    error "engine-core binary not found in build/."
+    error "Build it first: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build"
+    return 1
+  fi
+
+  # The two programs, side by side (see header), plus the engine alias.
+  install -Dm755 "$shell_bin" "$pkgdir/usr/bin/diammany"
+  install -Dm755 "$root/build/engine-core" "$pkgdir/usr/bin/engine-core"
+  ln -s diammany "$pkgdir/usr/bin/engine"
+
+  # Shell completions.
+  install -Dm644 "$root/completions/diammany.bash" \
+    "$pkgdir/usr/share/bash-completion/completions/diammany"
+  install -Dm644 "$root/completions/_diammany" \
+    "$pkgdir/usr/share/zsh/site-functions/_diammany"
+  install -Dm644 "$root/completions/diammany.fish" \
+    "$pkgdir/usr/share/fish/vendor_completions.d/diammany.fish"
+
+  # Man page and desktop entry.
+  install -Dm644 "$root/man/diammany.1" \
+    "$pkgdir/usr/share/man/man1/diammany.1"
+  install -Dm644 "$root/packaging/diammany.desktop" \
+    "$pkgdir/usr/share/applications/diammany.desktop"
+
+  # Demo model where serve --demo looks: <exe-dir>/../share/diammany/.
+  install -Dm644 "$root/demo.gguf" "$pkgdir/usr/share/$pkgname/demo.gguf"
+
+  # Icon for the desktop entry.
+  install -Dm644 "$root/packaging/diammany.png" \
+    "$pkgdir/usr/share/icons/hicolor/256x256/apps/diammany.png"
+
+  # Licence (required for custom licences on Arch).
+  install -Dm644 "$root/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+
+  # Docs.
+  install -Dm644 "$root/README.md" "$pkgdir/usr/share/doc/$pkgname/README.md"
+  install -Dm644 "$root/INSTALL.md" "$pkgdir/usr/share/doc/$pkgname/INSTALL.md"
+}

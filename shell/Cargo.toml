@@ -1,0 +1,23 @@
+# Rust app/server shell for Diammany.
+# Why Rust: very fast, memory-safe, small single binary, no runtime garbage
+# collector pausing generation on weak CPUs. Std-only on purpose: zero
+# dependencies = tiny binary, no supply-chain risk, builds offline.
+[package]
+name = "diammany-shell"
+version = "0.4.1"
+rust-version = "1.70"
+edition = "2021"
+
+[[bin]]
+name = "diammany"
+path = "src/main.rs"
+
+[lints.clippy]
+all = "warn"
+
+[profile.release]
+overflow-checks = true
+opt-level = 3
+strip = true
+lto = true
+codegen-units = 1

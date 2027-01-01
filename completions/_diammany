@@ -1,0 +1,110 @@
+#compdef diammany engine
+# Zsh completion for diammany (Diammany — AI for any computer).
+#
+# Install (system):  /usr/share/zsh/site-functions/_diammany
+# Install (just you): put this file in a directory on your $fpath, e.g.
+#   mkdir -p ~/.zsh/completions
+#   diammany completions zsh > ~/.zsh/completions/_diammany
+#   # and in ~/.zshrc, before compinit: fpath=(~/.zsh/completions $fpath)
+#
+# Model ids mirror shell/src/catalog.rs; keep them in sync.
+
+_diammany() {
+  local -a commands models shells
+  commands=(
+    'doctor:Check this computer (RAM, CPU, disk) + recommended tier'
+    'models:Model catalog with approx speed on this computer'
+    'pull:Download a model (progress, resume, verified)'
+    'list:Models already on this computer'
+    'chat:Talk to a model in the terminal'
+    'run:Ask one question, get one answer'
+    'serve:OpenAI-compatible API server + link'
+    'bench:Measure real speed vs prediction'
+    'rm:Delete a downloaded model'
+    'config:Show settings file (or create it with: config init)'
+    'version:Show version'
+    'completions:Print shell completion script'
+    'help:Show help for a command'
+  )
+  models=(
+    'smollm2-135m:SmolLM2 135M Instruct'
+    'smollm2-135m-q8:SmolLM2 135M Instruct (Q8, best quality)'
+    'smollm2-360m:SmolLM2 360M Instruct'
+    'qwen2.5-0.5b:Qwen2.5 0.5B Instruct'
+  )
+  shells=(
+    'bash:Bash completion'
+    'zsh:Zsh completion'
+    'fish:Fish completion'
+    'powershell:PowerShell completion'
+  )
+
+  local -a gen_opts
+  gen_opts=(
+    '--threads[CPU threads to use]:threads:'
+    '--ctx[Context size in tokens]:tokens:'
+    '(-n --max-tokens)'{-n,--max-tokens}'[Max tokens to write]:tokens:'
+    '(--temp --temperature)'{--temp,--temperature}'[Sampling temperature]:temperature:'
+  )
+
+  _arguments -C \
+    '(-h --help)'{-h,--help}'[Show help]' \
+    '(-V --version)'{-V,--version}'[Show version]' \
+    '1:command:->command' \
+    '*::argument:->argument'
+
+  case $state in
+    command)
+      _describe -t commands 'diammany command' commands
+      ;;
+    argument)
+      case $words[1] in
+        doctor|models)
+          _arguments '--json[Print machine-readable JSON]'
+          ;;
+        pull)
+          _arguments '1:model:_describe -t models "model" models'
+          ;;
+        rm|remove)
+          _arguments \
+            '(--yes -y)'{--yes,-y}'[Delete without asking]' \
+            '1:model:_describe -t models "model" models'
+          ;;
+        chat|bench)
+          _arguments $gen_opts \
+            '1:model:_describe -t models "model" models'
+          ;;
+        run)
+          _arguments $gen_opts \
+            '1:model:_describe -t models "model" models' \
+            '*:question:'
+          ;;
+        serve)
+          _arguments \
+            '--port[Port to listen on]:port:' \
+            '--host[Address to bind]:host:(127.0.0.1 0.0.0.0)' \
+            '--ctx[Context size in tokens]:tokens:' \
+            '--threads[CPU threads to use]:threads:' \
+            '(-m --model)'{-m,--model}'[Model id or .gguf file]:model:_describe -t models "model" models' \
+            '--demo[Serve the tiny built-in demo model]' \
+            '1:model:_describe -t models "model" models' \
+            '--help[Show help]'
+          ;;
+        config)
+          _arguments '1:subcommand:(init)'
+          ;;
+        completions)
+          _arguments '1:shell:_describe -t shells "shell" shells'
+          ;;
+        help)
+          _arguments '1:command:_describe -t commands "diammany command" commands'
+          ;;
+        list|ls|version)
+          # No options implemented for these commands.
+          ;;
+      esac
+      ;;
+  esac
+}
+
+_diammany "$@"

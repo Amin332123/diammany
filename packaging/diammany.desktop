@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Diammany
+GenericName=Local AI
+Comment=AI for any computer - check this PC and chat with a local model
+# Keep the terminal open after doctor finishes so the output can be read.
+Exec=sh -c "diammany doctor; echo; printf 'Press Enter to close '; read _"
+TryExec=diammany
+Icon=diammany
+Terminal=true
+Categories=Utility;Science;ArtificialIntelligence;
+Keywords=ai;llm;chat;local;offline;model;
+StartupNotify=false

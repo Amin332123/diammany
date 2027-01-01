@@ -1,0 +1,363 @@
+.\" Diammany -- AI for any computer. Man page for the diammany command.
+.\" Keep in sync with shell/src/main.rs help text and shell/src/catalog.rs.
+.TH DIAMMANY 1 "January 2027" "Diammany 0.4.0" "User Commands"
+.SH NAME
+diammany \- local AI for old computers: check your PC, download a model,
+chat, or run an API server
+.SH SYNOPSIS
+.B diammany
+.I command
+.RI [ options ]
+.RI [ arguments ]
+.br
+.B diammany
+.BR \-\-help
+|
+.BR \-\-version
+.SH DESCRIPTION
+.B Diammany
+runs local AI models on weak computers (8 GB RAM, 1\-2 CPU cores, no GPU
+needed). It is fast, private and offline: after a model is downloaded,
+everything runs on your own computer and your conversations never leave it.
+.PP
+Two programs work together; you only touch the first one.
+.B diammany
+is the Rust app/server shell: commands, computer check, model catalog and
+downloads, and the API server.
+.B engine-core
+is the C++ generation brain (GGUF parser, quantized SIMD kernels, tokenizer,
+transformer, KV cache) and stays in the background.
+They must stay in the same folder; packages install both to the same bin
+directory, plus an
+.B engine
+alias for
+.BR diammany .
+.PP
+Running
+.B diammany
+with no command starts a guided first run.
+Models are stored in
+.IR ~/.local/share/diammany/models
+(see
+.B ENVIRONMENT
+below).
+.SH COMMANDS
+.TP
+.B doctor [\-\-json]
+Check this computer: OS, CPU, RAM, disk, fast\-math (AVX2) support, and
+which model tier fits best. With
+.B \-\-json
+the same facts are printed as machine\-readable JSON.
+.TP
+.B models [\-\-json]
+Show the model catalog with download size, RAM needed, and the
+.I approximate
+writing speed (tokens per second, tok/s) predicted for
+.I this
+computer from a short memory test, plus whether each model fits and is
+already downloaded. Use
+.B bench
+for the real measured number; predictions are labelled approximate and are
+never presented as measured speed.
+.TP
+.BI pull " model"
+Download a model with a progress bar. Safe to stop and re\-run: it resumes.
+The file is verified (size and SHA256) before use.
+Example:
+.B diammany pull smollm2\-135m
+.TP
+.B list
+Show models already downloaded on this computer, with size and location.
+Alias:
+.BR ls .
+.TP
+.BI chat " model" " [options]"
+Talk to a model in the terminal. Answers stream word by word. If the model
+is not downloaded yet and you are in an interactive terminal, Diammany
+offers to download it first. Inside chat:
+.BR /help ,
+.BR /stats ,
+.BR /clear ,
+.B /exit
+(or Ctrl+D).
+.TP
+.BI run " model" " \(dqquestion\(dq" " [options]"
+Ask one question and print the answer, then exit. Good for scripts.
+.TP
+.BI serve " model" " [options]"
+Start the OpenAI\-compatible API server. You get a link like
+.B http://127.0.0.1:8080
+and Python, curl or any app sends questions to the link while the model
+stays loaded in the background. Binds 127.0.0.1 (private to this computer)
+by default. Ctrl+C stops it. The old form
+.B diammany serve \-m MODEL.gguf \-\-port 8080
+still works.
+.TP
+.BI bench " model" " [options]"
+Measure the
+.I real
+writing speed on this computer and compare it with the prediction from
+.BR models .
+This keeps the published numbers honest.
+.TP
+.BI rm " model" " [\-\-yes]"
+Delete a downloaded model file. Asks first, unless
+.B \-\-yes
+(or
+.BR \-y )
+is given. Only files inside Diammany's own model folders can be deleted.
+Alias:
+.BR remove .
+.TP
+.B version
+Show the version. Also
+.BR \-\-version
+and
+.BR \-V .
+.TP
+.B config [init]
+Show your settings file and its current values (threads, ctx,
+max_tokens, temperature, port, default_model). With
+.B init
+the file is created with simple defaults if it does not exist yet;
+edit it with any text editor. Command-line flags always win over the
+file. The file lives in
+.IR ~/.config/diammany/config.toml
+(see
+.B ENVIRONMENT
+below).
+.TP
+.BI completions " shell"
+Print a shell completion script for
+.IR shell ,
+one of
+.BR bash ,
+.BR zsh ,
+.BR fish ,
+.BR powershell .
+Example:
+.B diammany completions bash > ~/.local/share/bash\-completion/completions/diammany
+.TP
+.BI help " [command]"
+Show help for everything, or for one command. Also
+.BR \-\-help ,
+.BR \-h ,
+and
+.BI "diammany help " command\fR.
+.SH OPTIONS
+Options for
+.BR chat ,
+.B run
+and
+.BR bench :
+.TP
+.BI \-\-threads " N"
+CPU threads to use (1\-64). Default 2, a good setting for old computers.
+.TP
+.BI \-\-ctx " N"
+Context size in tokens (128\-32768). Default 1024. Smaller uses less RAM.
+.TP
+.BI \-n " N" ", " \-\-max\-tokens " N"
+Maximum tokens (word\-pieces) to write (1\-4096). Default 256.
+.TP
+.BI \-\-temp " X" ", " \-\-temperature " X"
+Sampling temperature. Default 0.7. Lower is more predictable.
+.PP
+Options for
+.BR serve :
+.TP
+.BI \-\-port " N"
+Port to listen on. Default 8080. If the port is busy, try another, e.g.
+.BR \-\-port 8090 .
+.TP
+.BI \-\-host " ADDRESS"
+Address to bind. Default 127.0.0.1 (only this computer can connect).
+Use 0.0.0.0 only if you understand that other machines on your network
+could then use your server.
+.TP
+.BI \-\-ctx " N" ", " \-\-threads " N"
+As above.
+.TP
+.BI \-m " MODEL" ", " \-\-model " MODEL"
+Model id or path to a .gguf file (legacy form; a positional model
+argument is preferred).
+.TP
+.B \-\-demo
+Serve the tiny built\-in demo model (random weights; answers are nonsense,
+but it proves the server works without downloading anything).
+.PP
+Options for
+.B doctor
+and
+.BR models :
+.TP
+.B \-\-json
+Print machine\-readable JSON instead of the human table.
+.SH MODELS
+The catalog contains only models the engine actually runs today.
+Type the id exactly as shown:
+.TP
+.B smollm2\-135m
+SmolLM2 135M Instruct. The small starter model; good first download.
+.TP
+.B smollm2\-135m\-q8
+SmolLM2 135M Instruct, Q8 quantization (best quality for its size).
+.TP
+.B smollm2\-360m
+SmolLM2 360M Instruct. Smarter, needs more RAM.
+.TP
+.B qwen2.5\-0.5b
+Qwen2.5 0.5B Instruct.
+.PP
+Run
+.B diammany models
+for current download sizes, RAM needs and approximate speed on your
+computer; those numbers depend on your hardware, so they are not frozen
+into this page. A path to your own .gguf file can also be given instead of
+a catalog id to
+.BR chat ,
+.BR run ,
+.B serve
+and
+.BR bench .
+.SH API
+.B diammany serve
+exposes an OpenAI\-compatible API:
+.TP
+.B POST /v1/chat/completions
+Chat completion; streaming supported.
+.TP
+.B POST /v1/completions
+Text completion.
+.TP
+.B GET /v1/models
+List served models.
+.TP
+.B GET /health
+Health check.
+.PP
+Requests queue one at a time on weak CPUs; continuous batching is a later
+phase, said honestly.
+.SH ENVIRONMENT
+.TP
+.B DIAMMANY_HOME
+Base folder for Diammany data. Models live in
+.IR $DIAMMANY_HOME/models
+and the settings file is
+.IR $DIAMMANY_HOME/config.toml .
+.TP
+.B XDG_DATA_HOME
+If
+.B DIAMMANY_HOME
+is unset, models live in
+.IR $XDG_DATA_HOME/diammany/models ,
+else
+.IR ~/.local/share/diammany/models .
+On Windows, models live under
+.IR %LOCALAPPDATA%\eDiammany\emodels .
+.TP
+.B XDG_CONFIG_HOME
+Settings file location for
+.BR config :
+.IR $XDG_CONFIG_HOME/diammany/config.toml ,
+else
+.IR ~/.config/diammany/config.toml .
+On Windows it is
+.IR %APPDATA%\eDiammany\econfig.toml ,
+on macOS
+.IR ~/Library/Application\ Support/Diammany/config.toml .
+.TP
+.B DIAMMANY_CORE
+Path to the
+.B engine-core
+program, if it is not next to
+.BR diammany .
+Normally you never need this; keep the two programs together instead.
+(The legacy names
+.B OUR_ENGINE_HOME
+and
+.B OUR_ENGINE_CORE
+are still honoured.)
+.SH EXAMPLES
+Check the computer, see models, download one, talk to it:
+.PP
+.RS
+.nf
+diammany doctor
+diammany models
+diammany pull smollm2\-135m
+diammany chat smollm2\-135m
+.fi
+.RE
+.PP
+Ask one question:
+.PP
+.RS
+.nf
+diammany run smollm2\-135m "What is the capital of France?"
+.fi
+.RE
+.PP
+Run the API server and use it from another terminal:
+.PP
+.RS
+.nf
+diammany serve smollm2\-135m \-\-port 8080
+#   Your link: http://127.0.0.1:8080
+curl http://127.0.0.1:8080/v1/models
+.fi
+.RE
+.PP
+Measure real speed, then delete a model:
+.PP
+.RS
+.nf
+diammany bench smollm2\-135m
+diammany rm smollm2\-135m
+.fi
+.RE
+.SH FILES
+.TP
+.I ~/.local/share/diammany/models/
+Downloaded models (see
+.B ENVIRONMENT
+for overrides).
+.TP
+.I /usr/bin/diammany
+and
+.I /usr/bin/engine-core
+Installed programs in system packages (.deb, .rpm, Arch); the one\-command
+installer uses
+.I ~/.local/bin/
+instead. The two programs must stay together.
+.TP
+.I /usr/share/diammany/demo.gguf
+Tiny demo model used by
+.B serve \-\-demo
+in system packages (in the tarball/zip it sits next to the programs).
+.TP
+.I ~/.config/diammany/config.toml
+Settings file shown/created by
+.BR config
+(see
+.B ENVIRONMENT
+for the other locations).
+.SH SEE ALSO
+.B engine-core
+is the background generation core and is not normally run directly
+(it has no man page of its own).
+Project documentation:
+.I README.md
+and
+.I INSTALL.md
+in the package, and https://get.diammany.com for the one\-command installer.
+.SH BUGS
+Honest limits: x86_64 Linux (glibc 2.35 or newer) is the ready
+platform today. Windows x64 and macOS arm64 packages are built in CI
+but are experimental and unsigned until tested on real machines, so
+SmartScreen/Gatekeeper may warn. Models in formats the engine does not
+implement yet (for example Q4_K) are refused with a clear message
+rather than run badly. Report problems with the
+output of
+.B diammany doctor
+and the exact command that failed.

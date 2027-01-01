@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diammany — AI for any computer</title>
+<meta name="description" content="Diammany runs private AI on old and low-end computers. One command to install. Offline, fast, honest speed numbers. Windows and Linux.">
+<meta name="theme-color" content="#070a12">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Diammany — AI for any computer">
+<meta property="og:description" content="Private AI on the computer you already have. One command. Offline. Honest speed.">
+<meta property="og:image" content="assets/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="glow" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Diammany home">
+    <img src="assets/logo.svg" alt="" width="30" height="30">
+    <span>Diammany</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="#how">How it works</a>
+    <a href="#models">Models</a>
+    <a href="#systems">Systems</a>
+    <a href="#commands">Commands</a>
+    <a href="#api">API</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <a class="btn btn-small" href="#install">Install</a>
+</header>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero" id="top">
+ <div class="hero-grid">
+  <div class="hero-copy">
+    <p class="eyebrow reveal"><span class="pulse" aria-hidden="true"></span>◆ Private AI · Offline · No account</p>
+    <h1 class="reveal">AI for<br><span class="grad">any computer.</span></h1>
+    <p class="sub reveal">Diammany runs real AI models on old laptops and weak PCs — even 8&nbsp;GB RAM and 2 CPU cores. One command to install. Your data never leaves your machine.</p>
+    <div class="install reveal" id="install">
+      <div class="tabs" role="tablist" aria-label="Choose your system">
+        <button role="tab" id="tab-linux" aria-selected="true" aria-controls="panel-linux" data-os="linux">Linux</button>
+        <button role="tab" id="tab-windows" aria-selected="false" aria-controls="panel-windows" data-os="windows" tabindex="-1">Windows</button>
+        <button role="tab" id="tab-macos" aria-selected="false" aria-controls="panel-macos" data-os="macos" tabindex="-1">macOS</button>
+      </div>
+      <div class="cmd" role="tabpanel" id="panel-linux" aria-labelledby="tab-linux"><span class="prompt" aria-hidden="true">$</span><code id="cmd-linux">curl -fsSL https://diammany.vercel.app/install.sh | sh</code><button class="copy" data-copy="cmd-linux" aria-label="Copy Linux install command">Copy</button></div>
+      <div class="cmd" role="tabpanel" id="panel-windows" aria-labelledby="tab-windows" hidden><span class="prompt" aria-hidden="true">&gt;</span><code id="cmd-windows">irm https://diammany.vercel.app/install.ps1 | iex</code><button class="copy" data-copy="cmd-windows" aria-label="Copy Windows install command">Copy</button></div>
+      <div class="cmd" role="tabpanel" id="panel-macos" aria-labelledby="tab-macos" hidden><span class="prompt" aria-hidden="true">$</span><code id="cmd-macos">Coming soon — Linux and Windows first</code><button class="copy" disabled aria-label="macOS coming soon">Soon</button></div>
+      <p class="note">Copy one command. Paste in your terminal. Done — Diammany checks your PC and guides you. <span class="honest">Works today — custom domain coming later.</span></p>
+    </div>
+    <ul class="trust reveal">
+      <li><strong>~160 MB</strong><span>RAM serving*</span></li>
+      <li><strong>1 command</strong><span>no admin password</span></li>
+      <li><strong>100% offline</strong><span>after download</span></li>
+      <li><strong>0 accounts</strong><span>no tracking</span></li>
+    </ul>
+    <p class="fine reveal">*Measured on our test machine, SmolLM2-135M. Your machine will differ — Diammany predicts your speed before download, then proves it with <code>diammany bench</code>.</p>
+  </div>
+  <div class="hero-visual reveal">
+    <div class="orbit orbit-a" aria-hidden="true"></div><div class="orbit orbit-b" aria-hidden="true"></div>
+    <div class="terminal" aria-label="Example Diammany terminal session">
+      <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title">terminal — diammany</span>
+        <button class="replay" id="replay" aria-label="Replay terminal animation"><span aria-hidden="true">↻</span> replay</button></div>
+      <pre class="term-body" id="term" aria-live="off"></pre>
+      <div class="term-foot"><span><i class="live-dot"></i> offline</span><span>private by design</span><span>◆ diammany</span></div>
+    </div>
+    <div class="float-chip chip-a" aria-hidden="true">✓ fits 8 GB RAM</div>
+    <div class="float-chip chip-b" aria-hidden="true">⚡ honest tok/s</div>
+  </div>
+ </div>
+</section>
+
+<!-- HOW -->
+<section id="how" class="section">
+  <h2 class="reveal">How it works</h2>
+  <p class="lead reveal">Three steps. No code. No settings maze.</p>
+  <div class="grid3">
+    <article class="card reveal"><span class="num">1</span><h3>One command</h3><p>Paste the install command. Diammany downloads the right version for your system and checks it is safe.</p></article>
+    <article class="card reveal"><span class="num">2</span><h3>We check your PC</h3><p><code>diammany doctor</code> reads your RAM, CPU and disk, then shows which models fit — and how fast each one will run <em>on your machine</em>.</p></article>
+    <article class="card reveal"><span class="num">3</span><h3>Chat, offline</h3><p>Pick a model, download it once, then chat privately forever. No internet. No account. No one watching.</p></article>
+  </div>
+</section>
+
+<!-- MODELS -->
+<section id="models" class="section">
+  <h2 class="reveal">Models that fit your machine</h2>
+  <p class="lead reveal">How much RAM does your computer have?</p>
+  <div class="ram reveal" role="group" aria-label="Choose your RAM">
+    <button data-ram="4">4 GB</button>
+    <button data-ram="8" class="active" aria-pressed="true">8 GB</button>
+    <button data-ram="16">16 GB</button>
+  </div>
+  <div class="grid4" id="model-grid"></div>
+  <p class="fine reveal">Speeds are honest approximations for a weak 2-core CPU. In the terminal, Diammany measures <em>your</em> machine and shows a personal estimate before download. All models above are Apache-2.0 licensed and verified to run.</p>
+</section>
+
+<!-- SYSTEMS -->
+<section id="systems" class="section">
+  <h2 class="reveal">Every system. Same Diammany.</h2>
+  <p class="lead reveal">Same commands, same models, same design everywhere. Only the installer changes.</p>
+  <div class="table-wrap reveal">
+  <table>
+    <thead><tr><th>System</th><th>Install</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Windows 10 / 11 (64-bit)</td><td>One PowerShell command</td><td><span class="badge ok">Ready</span></td></tr>
+      <tr><td>Ubuntu / Debian</td><td>One command (.deb)</td><td><span class="badge ok">Ready</span></td></tr>
+      <tr><td>Fedora / RHEL</td><td>One command (.rpm)</td><td><span class="badge ok">Ready</span></td></tr>
+      <tr><td>Arch / Mint / other Linux</td><td>One command (universal)</td><td><span class="badge ok">Ready</span></td></tr>
+      <tr><td>macOS</td><td>One command</td><td><span class="badge soon">Coming</span></td></tr>
+      <tr><td>Windows 7 / 8, 32-bit</td><td>—</td><td><span class="badge no">Not supported</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="grid2">
+    <article class="card reveal"><h3>Same everywhere</h3><ul class="ticks">
+      <li>Same fast C++ engine brain</li><li>Same commands: doctor, models, pull, chat, serve</li>
+      <li>Same models and speed prediction</li><li>Same private, offline promise</li></ul></article>
+    <article class="card reveal"><h3>Different per system</h3><ul class="ticks">
+      <li>Installer type (.exe / .deb / .rpm / tarball)</li><li>Where models are stored</li>
+      <li>How we read your hardware</li><li>Nothing you need to learn twice</li></ul></article>
+  </div>
+</section>
+
+<!-- COMMANDS -->
+<section id="commands" class="section">
+  <h2 class="reveal">A tool, not a repo</h2>
+  <p class="lead reveal">You never see source code. You get clean commands that explain themselves.</p>
+  <div class="cmd-list reveal" id="cmd-list"></div>
+</section>
+
+<!-- API -->
+<section id="api" class="section">
+  <h2 class="reveal">For builders: a local API link</h2>
+  <p class="lead reveal">Run one command, get a link. Your Python app talks to it — like vLLM, but on a weak PC.</p>
+  <div class="grid2">
+    <div class="code-card reveal">
+      <div class="code-head"><span>Terminal</span><button class="copy" data-copy="code-serve">Copy</button></div>
+      <pre><code id="code-serve">diammany serve smollm2-135m --port 8080
+# Your link: http://127.0.0.1:8080</code></pre>
+    </div>
+    <div class="code-card reveal">
+      <div class="code-head"><span>Python</span><button class="copy" data-copy="code-py">Copy</button></div>
+      <pre><code id="code-py">import requests
+
+r = requests.post(
+  "http://127.0.0.1:8080/v1/chat/completions",
+  json={"messages": [
+    {"role": "user",
+     "content": "What is the capital of France?"}
+  ]})
+print(r.json()["choices"][0]["message"]["content"])</code></pre>
+    </div>
+  </div>
+  <p class="fine reveal">OpenAI-compatible endpoints, streaming answers, localhost-only by default. The model stays loaded in RAM — fast first answer, every time.</p>
+</section>
+
+<!-- WHY -->
+<section id="why" class="section">
+  <h2 class="reveal">Why Diammany?</h2>
+  <p class="lead reveal">Built from scratch for the computers everyone else forgot.</p>
+  <div class="table-wrap reveal">
+  <table>
+    <thead><tr><th></th><th>Diammany</th><th>Typical tools</th></tr></thead>
+    <tbody>
+      <tr><td>Designed for</td><td>Old &amp; low-end PCs first</td><td>Strong PCs and GPUs first</td></tr>
+      <tr><td>Speed before download</td><td>Predicted for <em>your</em> machine</td><td>You find out after</td></tr>
+      <tr><td>Install</td><td>One command, no admin</td><td>Installers, accounts, settings</td></tr>
+      <tr><td>Privacy</td><td>Offline, no account, no tracking</td><td>Often cloud-connected</td></tr>
+      <tr><td>Honesty</td><td>Real numbers, labelled estimates</td><td>“Runs 70B on 4 GB!”*</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="fine reveal">*Loading a huge model from disk is not the same as usable speed. We will never sell you that trick.</p>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="section">
+  <h2 class="reveal">Questions</h2>
+  <div class="faq reveal">
+    <details><summary>Will it work on my old laptop?</summary><p>Probably. Diammany is made for 8 GB RAM and 2 CPU cores, and small models run with about 160 MB RAM. Run <code>diammany doctor</code> — it tells you honestly what fits before you download anything.</p></details>
+    <details><summary>Do I need internet?</summary><p>Only to install and download a model once. After that, everything works fully offline.</p></details>
+    <details><summary>Is my data private?</summary><p>Yes. Models run on your machine. No account, no tracking, no cloud. The API link listens on your own computer only, unless you change it.</p></details>
+    <details><summary>How fast is it, really?</summary><p>On a weak 2-core CPU, a small model gives roughly 25–45 words-pieces (tokens) per second — faster than reading. Bigger models are slower and smarter. Diammany shows your personal estimate first, then <code>diammany bench</code> proves the real number.</p></details>
+    <details><summary>Which systems are supported?</summary><p>Windows 10/11 and Linux (Ubuntu, Debian, Fedora, Arch and friends) today. macOS is coming. Windows 7/8 and 32-bit are not supported — we say so plainly.</p></details>
+    <details><summary>When can I install with one command?</summary><p>Right now. Copy the command above — it installs from diammany.vercel.app today. A custom domain (get.diammany.com) will replace that address later; the command stays one line.</p></details>
+  </div>
+</section>
+
+<section class="cta reveal">
+  <img src="assets/logo.svg" alt="" width="54" height="54">
+  <h2>Your computer is enough.</h2>
+  <p>One command. Private AI. Any computer.</p>
+  <a class="btn" href="#install">Get the install command</a>
+</section>
+</main>
+
+<footer>
+  <p><strong>◆ Diammany</strong> — AI for any computer.</p>
+  <p class="fine">Built for the computers everyone else forgot. No tracking on this page.</p>
+</footer>
+<script src="assets/main.js" defer></script>
+</body>
+</html>
