@@ -1,0 +1,18 @@
+# Line endings are enforced here so a Windows checkout cannot break the
+# shell scripts and a Linux checkout cannot break the PowerShell ones.
+*.sh text eol=lf
+*.ps1 text eol=crlf
+*.bash text eol=lf
+_diammany text eol=lf
+*.fish text eol=lf
+*.py text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.toml text eol=lf
+*.md text eol=lf
+*.spec text eol=lf
+PKGBUILD text eol=lf
+diammany.1 text eol=lf
+VERSION text eol=lf
+*.png binary
+*.gguf binary
