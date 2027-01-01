@@ -18,7 +18,7 @@ You install it with one command, and you never need to see source code.
 Linux:
 
 ```sh
-curl -fsSL https://get.diammany.com/install.sh | sh
+curl -fsSL https://diammany.vercel.app/install.sh | sh
 ```
 
 That is all. The installer checks your computer, downloads the best
@@ -28,12 +28,11 @@ sudo where possible, and runs `diammany doctor` at the end.
 Windows 10/11: the port is done and tested under Wine, and CI builds
 the Windows package — but it is **not published yet**, because it has
 not been tested on a real Windows machine. When it is, the command
-will be `irm https://get.diammany.com/install.ps1 | iex`. Until then
+will be `irm https://diammany.vercel.app/install.ps1 | iex`. Until then
 there is no honest Windows download, and we say so plainly.
 
-> Status note: the `get.diammany.com` host is being set up. Until it is
-> live, use the release package for your system (see `INSTALL.md`).
-> We would rather say that plainly than pretend a link works.
+> Status note: install is hosted at `diammany.vercel.app` for now and
+> works today. A custom domain (`get.diammany.com`) comes later.
 
 ## First steps
 
