@@ -84,3 +84,7 @@ $RECYCLE.BIN/
 *.log
 *.tmp
 tmp/
+
+# Website release binaries (hosted on Vercel, not in git)
+website/public/releases/
+website/api/manifest.json
