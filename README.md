@@ -7,8 +7,9 @@ computers other tools call "below minimum spec": think 8 GB of RAM and
 1–2 CPU cores. It is a professional terminal tool, not a code repo.
 You install it with one command, and you never need to see source code.
 
-- **Current release:** 0.4.1. Ready now on Ubuntu/Debian (x86_64);
-  other systems are in progress — see the honest OS matrix below.
+- **Current release:** 0.4.1. Ready now on Ubuntu/Debian (x86_64).
+  Windows and Fedora packages are downloadable as early access —
+  see the honest OS matrix below.
 - **Design target:** 8 GB RAM, 1–2 CPU cores, no GPU.
 - **Private by design:** no account, no telemetry, no cloud. After a
   model is downloaded, everything runs offline on your computer.
@@ -25,11 +26,10 @@ That is all. The installer checks your computer, downloads the best
 package for it, verifies the download (SHA-256), installs without
 sudo where possible, and runs `diammany doctor` at the end.
 
-Windows 10/11: the port is done and tested under Wine, and CI builds
-the Windows package — but it is **not published yet**, because it has
-not been tested on a real Windows machine. When it is, the command
-will be `irm https://diammany.vercel.app/install.ps1 | iex`. Until then
-there is no honest Windows download, and we say so plainly.
+Windows 10/11 (early access): in PowerShell, run
+`irm https://diammany.vercel.app/install.ps1 | iex`. The package is
+published and tested under Wine; a test on a real Windows machine is
+still pending, so we label it early access, not fully ready.
 
 > Status note: install is hosted at `diammany.vercel.app` for now and
 > works today. A custom domain (`get.diammany.com`) comes later.
@@ -91,10 +91,10 @@ and the website copy repeat it.
 | System | Package | Status |
 |---|---|---|
 | Ubuntu / Debian, x86_64 | `.tar.gz` or `.deb` | **Ready now** (0.4.1) |
-| Fedora / RHEL-family, x86_64 | `.rpm` | Package exists (spec + build script); not yet tested on Fedora/RHEL, so not a supported download yet |
+| Fedora / RHEL-family, x86_64 | `.rpm` | **Early access:** package published; not yet tested on a real Fedora/RHEL machine |
 | Arch / Manjaro, x86_64 | `PKGBUILD` | Package recipe exists; not yet tested on Arch |
 | Other Linux, x86_64 | `.tar.gz` (AppImage script exists) | Tarball should work; not yet tested on each distribution. AppImage needs `appimagetool` and is untested |
-| Windows 10 / 11, x86_64 | `.zip` + one-command installer | Port done, tested under Wine, CI builds it; **not published** until tested on a real Windows machine |
+| Windows 10 / 11, x86_64 | `.zip` + one-command installer | **Early access:** published and tested under Wine; real-Windows test still pending |
 | macOS (Apple Silicon / Intel) | `.tar.gz` | Platform code + CI builds exist; not yet tested on a real Mac, not a published release |
 | Windows 7/8, 32-bit PCs, ARM | — | Not supported yet. We say so honestly instead of shipping something broken |
 

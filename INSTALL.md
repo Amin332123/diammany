@@ -22,11 +22,10 @@ Uninstall:
 > will be "Copy install command" per OS; manual downloads are
 > secondary, for people who prefer them.
 >
-> Windows 10/11: the port is done and tested under Wine, and CI
-> builds the package, but it is not published until it is tested on
-> a real Windows machine. Then the command will be
-> `irm https://diammany.vercel.app/install.ps1 | iex`. There is no
-> honest Windows download yet.
+> Windows 10/11 (early access): run
+> `irm https://diammany.vercel.app/install.ps1 | iex` in PowerShell.
+> The package is published and tested under Wine; a real-Windows
+> test is still pending.
 
 ## Ubuntu manual download (secondary)
 
@@ -130,10 +129,10 @@ installer and the small "check this computer" code. (Same table as
 | System | Download | Status |
 |---|---|---|
 | Ubuntu / Debian (x86_64) | `diammany-0.4.1-ubuntu-x86_64.tar.gz` or `diammany_0.4.1_amd64.deb` | **Ready now** |
-| Fedora / RHEL-family (x86_64) | `.rpm` | Package exists (spec + build script); not yet tested on Fedora/RHEL, so not a supported download yet |
+| Fedora / RHEL-family (x86_64) | `.rpm` | **Early access:** package published; not yet tested on a real Fedora/RHEL machine |
 | Arch / Manjaro (x86_64) | `PKGBUILD` | Package recipe exists; not yet tested on Arch |
 | Other Linux (x86_64) | Linux `.tar.gz` | Should work; not yet tested on each distribution. AppImage script exists (needs `appimagetool`), untested |
-| Windows 10 / 11 (x86_64) | `.zip` + one-command installer | Port done, tested under Wine, CI builds it; **not published** until tested on a real Windows machine |
+| Windows 10 / 11 (x86_64) | `.zip` + one-command installer | **Early access:** published and tested under Wine; real-Windows test still pending |
 | macOS (Apple Silicon / Intel) | `.tar.gz` | Platform code + CI builds exist; not yet tested on a real Mac, not a published release |
 | Windows 7/8, 32-bit PCs, ARM | — | Not supported yet; we say so honestly instead of shipping something broken |
 
