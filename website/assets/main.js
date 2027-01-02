@@ -77,7 +77,7 @@ function renderModels(ramGB){
     const fit=m.ram<ramGB*0.5?["yes","✓ Fits easily"]:m.ram<ramGB*0.8?["tight","⚠ Tight but OK"]:["no","✗ Too big"];
     return `<article class="model ${fit[0]==="no"?"dimmed":""}">
       <span class="tier">${m.tier}</span><h3>${m.name}</h3>
-      <p style="color:var(--muted);margin:0">${m.note}</p>
+      <p class="mnote">${m.note}</p>
       <dl><dt>Download</dt><dd>${m.size}</dd><dt>RAM used</dt><dd>~${Math.round(m.ram*1000)} MB</dd>
       <dt>Speed*</dt><dd>${m.speed}</dd><dt>Command</dt><dd><code>pull ${m.id}</code></dd></dl>
       <p class="fit ${fit[0]}">${fit[1]} on ${ramGB} GB</p></article>`;
@@ -110,4 +110,4 @@ document.querySelectorAll("#cmd-list .copy").forEach(btn=>{
 
 /* Scroll reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.12});
-document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+document.querySelectorAll(".reveal").forEach((el,i)=>{el.style.setProperty("--d",(i%4)*70+"ms");io.observe(el);});

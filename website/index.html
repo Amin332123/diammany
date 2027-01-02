@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Diammany — AI for any computer</title>
 <meta name="description" content="Diammany runs private AI on old and low-end computers. One command to install. Offline, fast, honest speed numbers. Windows and Linux.">
-<meta name="theme-color" content="#070a12">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Diammany — AI for any computer">
@@ -16,7 +16,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="glow" aria-hidden="true"></div>
+<div class="ambient" aria-hidden="true"></div>
 
 <header class="nav">
   <a class="brand" href="#top" aria-label="Diammany home">
@@ -31,7 +31,7 @@
     <a href="#api">API</a>
     <a href="#faq">FAQ</a>
   </nav>
-  <a class="btn btn-small" href="#install">Install</a>
+  <a class="btn btn-small btn-grad" href="#install">Install free</a>
 </header>
 
 <main id="main">
@@ -39,9 +39,9 @@
 <section class="hero" id="top">
  <div class="hero-grid">
   <div class="hero-copy">
-    <p class="eyebrow reveal"><span class="pulse" aria-hidden="true"></span>◆ Private AI · Offline · No account</p>
+    <p class="eyebrow reveal"><span class="pulse" aria-hidden="true"></span>Private AI · Offline · No account</p>
     <h1 class="reveal">AI for<br><span class="grad">any computer.</span></h1>
-    <p class="sub reveal">Diammany runs real AI models on old laptops and weak PCs — even 8&nbsp;GB RAM and 2 CPU cores. One command to install. Your data never leaves your machine.</p>
+    <p class="sub reveal">Diammany runs real AI models on old laptops and weak PCs — even <strong>8&nbsp;GB RAM and 2 CPU cores</strong>. One command to install. Your data never leaves your machine.</p>
     <div class="install reveal" id="install">
       <div class="tabs" role="tablist" aria-label="Choose your system">
         <button role="tab" id="tab-linux" aria-selected="true" aria-controls="panel-linux" data-os="linux">Linux</button>
@@ -75,8 +75,14 @@
  </div>
 </section>
 
+<div class="marquee" aria-hidden="true"><div class="marquee-track">
+<span>Private by design <i>◆</i> Works offline <i>◆</i> One command <i>◆</i> Honest speed <i>◆</i> Windows + Linux <i>◆</i> No account <i>◆</i> ~160 MB RAM <i>◆</i></span>
+<span>Private by design <i>◆</i> Works offline <i>◆</i> One command <i>◆</i> Honest speed <i>◆</i> Windows + Linux <i>◆</i> No account <i>◆</i> ~160 MB RAM <i>◆</i></span>
+</div></div>
+
 <!-- HOW -->
 <section id="how" class="section">
+  <p class="kicker reveal">Simple by design</p>
   <h2 class="reveal">How it works</h2>
   <p class="lead reveal">Three steps. No code. No settings maze.</p>
   <div class="grid3">
@@ -86,8 +92,24 @@
   </div>
 </section>
 
+<!-- BENTO -->
+<section class="section alt"><div class="inner">
+  <p class="kicker reveal">Why people love it</p>
+  <h2 class="reveal">Small footprint.<br><span class="grad">Serious brain.</span></h2>
+  <div class="bento">
+    <article class="card wide reveal"><span class="icon" aria-hidden="true">◆</span><h3>Our own engine, from scratch</h3><p>Not a wrapper. A fast C++ brain with a friendly Rust app — built first for weak CPUs, quantized kernels, and a KV cache that respects your RAM.</p></article>
+    <article class="card reveal"><span class="big grad">~160<span style="font-size:.45em"> MB</span></span><small>RAM while serving a small model*</small><div class="meter" aria-hidden="true"><i></i></div></article>
+    <article class="card reveal"><span class="big">1</span><small>command to install — no admin password, no account, no settings maze</small></article>
+    <article class="card reveal"><span class="icon" aria-hidden="true">🔒</span><h3>Private, truly</h3><p>Offline after download. No tracking, no cloud, no one watching your questions.</p></article>
+    <article class="card reveal"><span class="icon" aria-hidden="true">⚡</span><h3>Speed, predicted honestly</h3><p>We measure your machine and estimate tok/s <em>before</em> you download. Then <code>diammany bench</code> proves it.</p></article>
+    <article class="card wide reveal"><span class="icon" aria-hidden="true">🧭</span><h3>It checks your PC for you</h3><p><code>diammany doctor</code> reads RAM, CPU and disk, picks your tier, and shows only models that truly fit. No guessing, no frozen laptop.</p></article>
+  </div>
+  <p class="fine reveal">*Measured on our test machine with SmolLM2-135M. Your machine will differ — that is exactly why Diammany predicts first.</p>
+</div></section>
+
 <!-- MODELS -->
 <section id="models" class="section">
+  <p class="kicker reveal">Honest numbers</p>
   <h2 class="reveal">Models that fit your machine</h2>
   <p class="lead reveal">How much RAM does your computer have?</p>
   <div class="ram reveal" role="group" aria-label="Choose your RAM">
@@ -101,6 +123,7 @@
 
 <!-- SYSTEMS -->
 <section id="systems" class="section">
+  <p class="kicker reveal">One tool, every system</p>
   <h2 class="reveal">Every system. Same Diammany.</h2>
   <p class="lead reveal">Same commands, same models, same design everywhere. Only the installer changes.</p>
   <div class="table-wrap reveal">
@@ -128,6 +151,7 @@
 
 <!-- COMMANDS -->
 <section id="commands" class="section">
+  <p class="kicker reveal">Clean terminal</p>
   <h2 class="reveal">A tool, not a repo</h2>
   <p class="lead reveal">You never see source code. You get clean commands that explain themselves.</p>
   <div class="cmd-list reveal" id="cmd-list"></div>
@@ -135,6 +159,7 @@
 
 <!-- API -->
 <section id="api" class="section">
+  <p class="kicker reveal">For builders</p>
   <h2 class="reveal">For builders: a local API link</h2>
   <p class="lead reveal">Run one command, get a link. Your Python app talks to it — like vLLM, but on a weak PC.</p>
   <div class="grid2">
@@ -161,6 +186,7 @@ print(r.json()["choices"][0]["message"]["content"])</code></pre>
 
 <!-- WHY -->
 <section id="why" class="section">
+  <p class="kicker reveal">The difference</p>
   <h2 class="reveal">Why Diammany?</h2>
   <p class="lead reveal">Built from scratch for the computers everyone else forgot.</p>
   <div class="table-wrap reveal">
@@ -180,6 +206,7 @@ print(r.json()["choices"][0]["message"]["content"])</code></pre>
 
 <!-- FAQ -->
 <section id="faq" class="section">
+  <p class="kicker reveal">Good questions</p>
   <h2 class="reveal">Questions</h2>
   <div class="faq reveal">
     <details><summary>Will it work on my old laptop?</summary><p>Probably. Diammany is made for 8 GB RAM and 2 CPU cores, and small models run with about 160 MB RAM. Run <code>diammany doctor</code> — it tells you honestly what fits before you download anything.</p></details>

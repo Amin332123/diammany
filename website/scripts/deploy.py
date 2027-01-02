@@ -2,7 +2,8 @@
 """Deploy diammany-website to Vercel production via connector CLI.
 Packages >128KB cannot pass as one CLI argument, so release files are
 uploaded in 80KB chunks (upload_file) and reassembled by api/release.js."""
-import base64, hashlib, json, pathlib, subprocess, sys
+import base64, hashlib, json, os, pathlib, subprocess, sys
+FAST=os.environ.get("FAST")=="1"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TEAM = "team_FeNwI6H2ovTlc2JJGuGgdNRm"
 CHUNK = 80_000
@@ -28,6 +29,8 @@ for p in sorted(ROOT.rglob("*")):
         manifest[p.name] = {"path": rel, "size": len(data), "chunks": len(parts)}
         for i, part in enumerate(parts):
             sha = hashlib.sha1(part).hexdigest()
+            if FAST:
+                files.append({"file": f"{rel}.part{i:03d}", "sha": sha, "size": len(part)}); continue
             if sha not in uploaded:
                 call("upload_file", {"teamId": TEAM, "contentLength": len(part),
                      "xVercelDigest": sha, "requestBody": base64.b64encode(part).decode()})
